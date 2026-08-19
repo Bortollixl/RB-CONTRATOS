@@ -1,0 +1,112 @@
+.gerador-contrato-section {
+  margin-bottom: 24px;
+}
+
+.gerador-contrato-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.gerador-contrato-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.gerador-contrato-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gerador-contrato-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gerador-contrato-input {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.gerador-contrato-input:focus {
+  border-color: #3d8f5f;
+  box-shadow: 0 0 0 3px rgba(61, 143, 95, 0.1);
+}
+
+.gerador-contrato-input::placeholder {
+  color: #d1d5db;
+}
+
+.gerador-contrato-textarea {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  background: #fff;
+  resize: none;
+}
+
+.gerador-contrato-textarea:focus {
+  border-color: #3d8f5f;
+  box-shadow: 0 0 0 3px rgba(61, 143, 95, 0.1);
+}
+
+.gerador-contrato-divider {
+  border-top: 1px solid #f3f4f6;
+  padding-top: 24px;
+  margin-top: 24px;
+}
+
+.gerador-contrato-card {
+  background: #f9fafb;
+  border-radius: 12px;
+  border: 1px solid #f3f4f6;
+  padding: 20px;
+}
+
+.gerador-contrato-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+
+.gerador-contrato-signature-box {
+  border-top: 1px solid #d1d5db;
+  padding-top: 8px;
+  margin-top: 32px;
+  text-align: center;
+}
+
+.gerador-contrato-signature-line {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.gerador-contrato-signature-role {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 2px;
+}

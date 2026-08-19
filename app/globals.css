@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  * { box-sizing: border-box; }
+  body { @apply font-sans text-gray-900 antialiased; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-200 rounded; }
+}
+@media print {
+  .no-print { display: none !important; }
+  @page { margin: 20mm 15mm; size: A4; }
+  body { padding: 0 !important; margin: 0 !important; }
+  aside, nav, header, .sidebar, [class*="sidebar"] { display: none !important; }
+  main { margin-left: 0 !important; padding: 0 !important; }
+  .print-area, .print-area * { display: block !important; position: static !important; max-height: none !important; overflow: visible !important; width: auto !important; }
+  .print-area .contract-content { max-width: 100% !important; padding: 0 !important; }
+  .print-area [class*="rounded-2xl"] { border: none !important; box-shadow: none !important; border-radius: 0 !important; }
+  .print-area .print-only { display: block !important; }
+  .print-area .screen-only { display: none !important; }
+  .contrato-print { padding: 0 !important; margin: 0 !important; }
+  .contrato-print .logo-container { position: fixed !important; top: 10mm !important; right: 15mm !important; z-index: 9999 !important; float: none !important; background: #fff !important; padding: 4px !important; }
+  .contrato-print .page-content { margin-top: 22mm !important; clear: both !important; }
+  .contrato-print img { max-height: 35px !important; }
+}

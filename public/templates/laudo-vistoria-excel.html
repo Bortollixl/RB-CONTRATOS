@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laudo de Vistoria de Imóvel</title>
+  <link rel="stylesheet" href="laudo-vistoria-excel.css">
+</head>
+<body>
+
+<div class="page laudo-excel">
+  <div class="logo-container">
+    <img src="/images/logogrupo.png" alt="Grupo RB">
+  </div>
+
+  <table class="header-table">
+    <tr>
+      <td colspan="2" class="header-title">Laudo de Vistoria de Imóvel</td>
+    </tr>
+    <tr>
+      <td width="50%">
+        <table class="header-info">
+          <tr>
+            <td class="label">Locador:</td>
+            <td><input type="text" class="field-input" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td class="label">Locatário:</td>
+            <td><input type="text" class="field-input" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td class="label">Endereço:</td>
+            <td><input type="text" class="field-input" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td class="label">Cidade:</td>
+            <td><input type="text" class="field-input" style="width: 100%;"></td>
+          </tr>
+          <tr>
+            <td class="label">Estado:</td>
+            <td><input type="text" class="field-input" style="width: 60px;"></td>
+          </tr>
+          <tr>
+            <td class="label">CEP:</td>
+            <td><input type="text" class="field-input" style="width: 100px;"></td>
+          </tr>
+        </table>
+      </td>
+      <td width="50%">
+        <table class="header-info">
+          <tr>
+            <td class="label">Início:</td>
+            <td><input type="text" class="field-input" style="width: 100px;"></td>
+          </tr>
+          <tr>
+            <td class="label">Término:</td>
+            <td><input type="text" class="field-input" style="width: 100px;"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+
+  <table>
+    <tr>
+      <th colspan="7">Descrição do Imóvel (Cômodos e Ambientes) - Quantidade</th>
+    </tr>
+    <tr>
+      <th width="14%">Quarto</th>
+      <th width="14%">Quarto Suíte</th>
+      <th width="14%">Cozinha</th>
+      <th width="14%">Área</th>
+      <th width="14%">Banheiro</th>
+      <th width="14%">Sala</th>
+      <th width="16%">Vagas Garagem</th>
+    </tr>
+    <tr>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+      <td class="checkbox-cell"><input type="number" min="0" style="width: 40px; text-align: center; border: 1px solid #000; font-size: 9px; font-family: Arial, Helvetica, sans-serif;"></td>
+    </tr>
+  </table>
+
+  <table>
+    <tr>
+      <th colspan="5">Avaliação das Condições do Imóvel</th>
+    </tr>
+    <tr>
+      <th width="28%">Item Avaliado</th>
+      <th width="7%" class="checkbox-cell">Sim</th>
+      <th width="7%" class="checkbox-cell">Não</th>
+      <th width="7%" class="checkbox-cell">N/A</th>
+      <th width="51%">Observações</th>
+    </tr>
+    <tr>
+      <td>Imóvel Limpo</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_imovel_limpo" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_imovel_limpo" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_imovel_limpo" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Pintura Nova</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_pintura_nova" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_pintura_nova" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_pintura_nova" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Fechaduras Funcionando</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_fechaduras" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_fechaduras" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_fechaduras" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Chaves nas Portas</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_chaves" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_chaves" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_chaves" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Vidros em Perfeito Estado</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_vidros" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_vidros" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_vidros" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Chuveiro Elétrico</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_chuveiro" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_chuveiro" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_chuveiro" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Lâmpadas Funcionando</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_lampadas" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_lampadas" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_lampadas" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Tampas de Caixa de Luz/Tomadas</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_tampas" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_tampas" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_tampas" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Descarga Funcionando</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_descarga" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_descarga" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_descarga" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Torneiras Funcionando</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_torneiras" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_torneiras" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_torneiras" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Boias da Caixa d'Água Funcionando</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_boias" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_boias" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_boias" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Louças Sanitárias em Perfeito Estado</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_loucas" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_loucas" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_loucas" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Armários em Perfeito Estado</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_armarios" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_armarios" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_armarios" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Piso em Perfeito Estado</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_piso" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_piso" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_piso" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Rodapé em Perfeito Estado</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_rodape" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_rodape" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_rodape" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+    <tr>
+      <td>Goteiras</td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_goteiras" value="sim" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_goteiras" value="nao" style="width: 10px; height: 10px;"></td>
+      <td class="checkbox-cell"><input type="checkbox" name="cond_goteiras" value="na" style="width: 10px; height: 10px;"></td>
+      <td class="obs-cell"><input type="text" class="obs-field"></td>
+    </tr>
+  </table>
+
+  <div class="footer">
+    <table class="footer-table">
+      <tr>
+        <td width="50%">
+          <span class="label">Local:</span>
+          <input type="text" class="field-input" style="width: 200px;">
+        </td>
+        <td width="50%">
+          <span class="label">Data:</span>
+          <input type="text" class="field-short-input"> de
+          <input type="text" class="field-input" style="width: 120px;"> de
+          <input type="text" class="field-short-input">
+        </td>
+      </tr>
+    </table>
+
+    <table class="footer-table" style="margin-top: 30px;">
+      <tr>
+        <td width="50%">
+          <div class="signature-line">Locadora</div>
+        </td>
+        <td width="50%">
+          <div class="signature-line">Representante da Empresa</div>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+
+</body>
+</html>
