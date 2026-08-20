@@ -179,20 +179,20 @@ export default function AditivosPage() {
         contrato_id: form.contrato_id,
         tipo_aditivo: form.tipo_aditivo as TipoAditivo,
         data_aditivo: form.data_aditivo,
-        descricao: form.descricao || null,
-        numero_aditivo: form.numero_aditivo || null,
-        status: form.status as StatusAditivo,
-        novo_valor_aluguel: form.novo_valor_aluguel ? Number(form.novo_valor_aluguel) : null,
-        nova_agencia: form.nova_agencia || null,
-        nova_conta: form.nova_conta || null,
-        novo_banco: form.novo_banco || null,
-        novo_cnpj: form.novo_cnpj || null,
-        novo_endereco: form.novo_endereco || null,
-        novo_tipo_conta: form.novo_tipo_conta || null,
-        testemunha1_nome: form.testemunha1_nome || null,
-        testemunha1_cpf: form.testemunha1_cpf || null,
-        testemunha2_nome: form.testemunha2_nome || null,
-        testemunha2_cpf: form.testemunha2_cpf || null,
+        descricao: clean(form.descricao),
+        numero_aditivo: clean(form.numero_aditivo) as Database['public']['Enums']['numero_contrato_enum'] | null,
+        status: (form.status || 'pendente') as StatusAditivo,
+        novo_valor_aluguel: toNum(form.novo_valor_aluguel),
+        nova_agencia: clean(form.nova_agencia),
+        nova_conta: clean(form.nova_conta),
+        novo_banco: clean(form.novo_banco),
+        novo_cnpj: clean(form.novo_cnpj),
+        novo_endereco: clean(form.novo_endereco),
+        novo_tipo_conta: clean(form.novo_tipo_conta) as Database['public']['Enums']['tipo_conta_enum'] | null,
+        testemunha1_nome: clean(form.testemunha1_nome),
+        testemunha1_cpf: clean(form.testemunha1_cpf),
+        testemunha2_nome: clean(form.testemunha2_nome),
+        testemunha2_cpf: clean(form.testemunha2_cpf),
       }
 
       if (editando) {
@@ -236,6 +236,9 @@ export default function AditivosPage() {
   }
 
   const s = (key: string, value: any) => setForm((f: any) => ({ ...f, [key]: value }))
+
+  const clean = (v: any) => (v === '' || v === null || v === undefined ? null : v)
+  const toNum = (v: any) => (v === '' || v === null || v === undefined ? null : Number(v))
 
   const mostraCamposBanco = form.tipo_aditivo === 'ALTERACAO_CONTA'
   const mostraCamposEndereco = form.tipo_aditivo === 'ALTERACAO_ENDERECO'

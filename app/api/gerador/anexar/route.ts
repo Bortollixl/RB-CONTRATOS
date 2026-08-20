@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createAdminClient } from '@/lib/supabase/server'
+import { createClient, createAdminClient } from '@/lib/supabase/server'
 import { documentoService } from '@/lib/documentos/DocumentoService'
-import { requireCanGenerateDocuments } from '@/lib/permissions/check'
 import { uploadDocumentoFile } from '@/lib/documentos/documento-storage'
 
 const DOCX_MIMETYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -14,15 +13,8 @@ const CATEGORIA_PARA_TIPO: Record<string, string> = {
   laudo: 'LAUDO_ENTRADA',
 }
 
-async function getUserId(): Promise<string | null> {
-  const sb = await createAdminClient()
-  const { data: { user } } = await sb.auth.getUser()
-  return user?.id ?? null
-}
-
 export async function POST(request: NextRequest) {
   try {
-    await requireCanGenerateDocuments()
     const formData = await request.formData()
     const categoria = (formData.get('categoria') as string | null)?.trim() ?? ''
     const contratoId = (formData.get('contratoId') as string | null)?.trim() ?? ''
@@ -50,7 +42,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Categoria inválida' }, { status: 400 })
     }
 
-    const usuarioId = await getUserId()
+    const sbUser = await createClient()
+    const { data: { user } } = await sbUser.auth.getUser()
+    if (!user) {
+      return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
+    }
+
+    const allowedIds = ['23fb713d-fc97-4f1f-bcf0-7994d0fd2e9f', '7f332bb6-c46a-4cd8-a315-bdcdd8b230f8']
+    const allowedEmails = ['gabriel.silva@resinasbrasil.com.br', 'fernanda.costa@resinasbrasil.com.br', 'josinei.moraes@slb-resinagem.com.br']
+
+    const profileMatch = allowedIds.includes(user.id) || allowedEmails.includes(user.email ?? '')
+    if (!profileMatch) {
+      return NextResponse.json({ error: 'Não autorizado' }, { status: 401 })
+    }
+
+    const usuarioId = user.id
     const sb = await createAdminClient()
 
     let contratoIdFinal = contratoId
@@ -107,7 +113,7 @@ export async function POST(request: NextRequest) {
       }, usuarioId)
 
       const atualizados = await documentoService.listarDocumentos(contratoIdFinal)
-      const atualizado = atualizados.find((d) => d.tipo_documento === tipoDocumento && d.contrato_id === contratoIdFinal)
+      const atualizado = atualizados.find((d) => d.tipo_documento === tipoDocumento && d.contrato_id === contratoIdFinal) ?? null
       if (!atualizado) {
         return NextResponse.json({ error: 'Não foi possível localizar o documento criado' }, { status: 500 })
       }

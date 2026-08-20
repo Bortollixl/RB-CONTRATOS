@@ -1,4 +1,4 @@
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/server'
 import type { Database } from '@/types/database.types'
 import { hasPermission, canGenerateDocuments, canApproveContracts, canCreateContracts, canSignDocuments, canSendDocuments } from './constants'
 
@@ -8,23 +8,44 @@ type Perfil = Database['public']['Enums']['perfil_enum']
 const JOSINEI_ID = '23fb713d-fc97-4f1f-bcf0-7994d0fd2e9f'
 const FERNANDA_ID = '7f332bb6-c46a-4cd8-a315-bdcdd8b230f8'
 const GABRIEL_EMAIL = 'gabriel.silva@resinasbrasil.com.br'
+const FERNANDA_EMAIL = 'fernanda.costa@resinasbrasil.com.br'
 
 export async function getCurrentProfile(): Promise<Profile | null> {
-  const sb = await createClient()
-  const { data: { user } } = await sb.auth.getUser()
+  const sbUser = await createClient()
+  const { data: { user } } = await sbUser.auth.getUser()
   if (!user) return null
 
-  const { data, error } = await sb
+  const sbAdmin = createAdminClient()
+  let { data, error } = await sbAdmin
     .from('profiles')
     .select('*')
     .eq('id', user.id)
     .single()
 
   if (error || !data) {
+    const { data: byEmail } = await sbAdmin
+      .from('profiles')
+      .select('*')
+      .eq('email', user.email)
+      .maybeSingle()
+
+    data = byEmail ?? null
+  }
+
+  if (!data) {
     if (user.email === GABRIEL_EMAIL) {
       return {
         id: user.id,
-        nome: (user.user_metadata as any)?.nome ?? 'Gabriel Silva',
+        nome: user.user_metadata?.nome ?? null,
+        email: user.email,
+        perfil: 'admin',
+        ativo: true,
+      } as Profile
+    }
+    if (user.email === FERNANDA_EMAIL) {
+      return {
+        id: user.id,
+        nome: user.user_metadata?.nome ?? null,
         email: user.email,
         perfil: 'admin',
         ativo: true,
@@ -87,7 +108,7 @@ export async function requireCanGenerateDocuments(): Promise<Profile> {
     throw new Error('Usuário inativo')
   }
 
-  if (profile.id === JOSINEI_ID || profile.id === FERNANDA_ID || profile.email === GABRIEL_EMAIL) {
+  if (profile.id === JOSINEI_ID || profile.id === FERNANDA_ID || profile.email === FERNANDA_EMAIL || profile.email === GABRIEL_EMAIL) {
     return profile
   }
 

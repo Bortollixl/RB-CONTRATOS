@@ -29,6 +29,9 @@ const ufs = ['AC','AL','AM','AP','BA','CE','DF','ES','GO','MA','MG','MS','MT','P
 
 const ic = "w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-sm outline-none focus:border-verde-claro focus:ring-2 focus:ring-verde/10 transition bg-white"
 
+const clean = (v: any) => (v === '' || v === null || v === undefined ? null : v)
+const toNum = (v: any) => (v === '' || v === null || v === undefined ? null : Number(v))
+
 function SectionTitle({ children, icon }: { children: React.ReactNode; icon?: React.ReactNode }) {
   return (
     <div className="flex items-center gap-2 mb-4">
@@ -107,6 +110,33 @@ export default function NovoAditivoPage() {
         contrato_id: form.contrato_id,
         tipo_aditivo: form.tipo_aditivo as TipoAditivo,
         data_aditivo: form.data_aditivo,
+        descricao: clean(form.descricao),
+        numero_aditivo: clean(form.numero_aditivo) as Database['public']['Enums']['numero_contrato_enum'] | null,
+        status: (form.status || 'pendente') as StatusAditivo,
+        valor_devido: toNum(form.valor_devido),
+        data_de: clean(form.data_de),
+        data_ate: clean(form.data_ate),
+        novo_banco: clean(form.novo_banco),
+        nova_agencia: clean(form.nova_agencia),
+        nova_conta: clean(form.nova_conta),
+        novo_tipo_conta: clean(form.novo_tipo_conta) as Database['public']['Enums']['tipo_conta_enum'] | null,
+        titular_conta: clean(form.titular_conta),
+        cpf_cnpj_titular: clean(form.cpf_cnpj_titular),
+        endereco_cep: clean(form.endereco_cep),
+        endereco_logradouro: clean(form.endereco_logradouro),
+        endereco_numero: clean(form.endereco_numero),
+        endereco_complemento: clean(form.endereco_complemento),
+        endereco_bairro: clean(form.endereco_bairro),
+        endereco_municipio: clean(form.endereco_municipio),
+        endereco_estado: clean(form.endereco_estado),
+        cnpj_atual: clean(form.cnpj_atual),
+        razao_social_atual: clean(form.razao_social_atual),
+        razao_social_nova: clean(form.razao_social_nova),
+        dados_incorporacao: clean(form.dados_incorporacao),
+        testemunha1_nome: clean(form.testemunha1_nome),
+        testemunha1_cpf: clean(form.testemunha1_cpf),
+        testemunha2_nome: clean(form.testemunha2_nome),
+        testemunha2_cpf: clean(form.testemunha2_cpf),
       }
 
       const { error: insErr, data: aditivoCriado } = await sb.from('aditivos').insert(payload).select().single()

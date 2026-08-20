@@ -80,7 +80,7 @@ export function usePermissions() {
     perfil,
     loading,
     can,
-    canGenerateDocuments: canGenerateDocuments(perfil ?? 'solicitante') || isGabrielUser,
+    canGenerateDocuments: canGenerateDocuments(perfil ?? 'solicitante') || isFernandaUser || isGabrielUser,
     canApproveContracts: canApproveContracts(perfil ?? 'solicitante') || isFernandaUser || isGabrielUser,
     canCreateContracts: canCreateContracts(perfil ?? 'solicitante') || isGabrielUser,
     canSignDocuments: canSignDocuments(perfil ?? 'solicitante') || isGabrielUser,

@@ -21,7 +21,7 @@ export default function GeradorPage() {
   const [loading, setLoading] = useState(false)
   const [previewHtml, setPreviewHtml] = useState<string>('')
   const [showPreview, setShowPreview] = useState(false)
-  const [lastGenerated, setLastGenerated] = useState<{ blob: Blob; fileName: string; formato: 'pdf' } | null>(null)
+  const [lastGenerated, setLastGenerated] = useState<{ blob: Blob; fileName: string; formato: 'pdf' | 'docx' } | null>(null)
   const [anexando, setAnexando] = useState(false)
   const [laudoHistory, setLaudoHistory] = useState<any[]>([])
   const [loadingHistory, setLoadingHistory] = useState(false)
@@ -154,7 +154,7 @@ export default function GeradorPage() {
     }
   }
 
-  const handleGerarPdf = async () => {
+  const handleGerarDocumento = async () => {
     if (!categoria) return alert('Selecione uma categoria.')
     if (categoria === 'laudo') {
       if (!selectedLaudo) return alert('Selecione um laudo.')
@@ -164,37 +164,58 @@ export default function GeradorPage() {
 
     setLoading(true)
     try {
-      const body: any = { categoria }
       if (categoria === 'laudo') {
+        const body: any = { categoria }
         body.laudoId = selectedLaudo
+
+        const res = await fetch('/api/gerador/pdf', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+
+        if (!res.ok) {
+          const error = await res.json()
+          throw new Error(error.error || 'Erro ao gerar PDF')
+        }
+
+        const blob = await res.blob()
+        const fileName = `LAUDO-${selectedLaudo}.pdf`
+        setLastGenerated({ blob, fileName, formato: 'pdf' })
+
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = fileName
+        a.click()
+        URL.revokeObjectURL(url)
       } else {
-        body.contratoId = selectedContrato
+        const body: any = { categoria, contratoId: selectedContrato }
+        const res = await fetch('/api/gerador/docx', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        })
+
+        if (!res.ok) {
+          const error = await res.json()
+          throw new Error(error.error || 'Erro ao gerar DOCX')
+        }
+
+        const blob = await res.blob()
+        const fileName = `${categoria}-${selectedContrato}.docx`
+        setLastGenerated({ blob, fileName, formato: 'docx' })
+
+        const url = URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = url
+        a.download = fileName
+        a.click()
+        URL.revokeObjectURL(url)
       }
-
-      const res = await fetch('/api/gerador/pdf', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      })
-
-      if (!res.ok) {
-        const error = await res.json()
-        throw new Error(error.error || 'Erro ao gerar PDF')
-      }
-
-      const blob = await res.blob()
-      const fileName = `${categoria}-${categoria === 'laudo' ? selectedLaudo : selectedContrato}.pdf`
-      setLastGenerated({ blob, fileName, formato: 'pdf' })
-
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = fileName
-      a.click()
-      URL.revokeObjectURL(url)
     } catch (error) {
-      console.error('Erro ao gerar PDF:', error)
-      alert('Erro ao gerar PDF.')
+      console.error('Erro ao gerar documento:', error)
+      alert('Erro ao gerar documento.')
     } finally {
       setLoading(false)
     }
@@ -217,6 +238,7 @@ export default function GeradorPage() {
       const res = await fetch('/api/gerador/anexar', {
         method: 'POST',
         body: formData,
+        credentials: 'same-origin',
       })
 
       const json = await res.json()
@@ -365,12 +387,25 @@ export default function GeradorPage() {
           <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
             <h2 className="font-semibold text-sm text-gray-700 mb-4">Ações</h2>
             <div className="flex flex-col gap-3">
-              <button onClick={handleGerarPdf} disabled={loading || !categoria || (categoria === 'laudo' ? !selectedLaudo : !selectedContrato)} className="w-full inline-flex items-center justify-center gap-2 bg-verde text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-verde-medio transition disabled:opacity-50">
-                <FileText size={18} /> Gerar PDF
-              </button>
-              <button onClick={handleImprimir} disabled={loading || !categoria || (categoria === 'laudo' ? !selectedLaudo : !selectedContrato)} className="w-full inline-flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-gray-50 transition disabled:opacity-50">
-                <Printer size={18} /> Imprimir
-              </button>
+              {categoria === 'laudo' ? (
+                <>
+                  <button onClick={handleGerarDocumento} disabled={loading || !categoria || !selectedLaudo} className="w-full inline-flex items-center justify-center gap-2 bg-verde text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-verde-medio transition disabled:opacity-50">
+                    <FileText size={18} /> Gerar PDF
+                  </button>
+                  <button onClick={handleImprimir} disabled={loading || !categoria || !selectedLaudo} className="w-full inline-flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-gray-50 transition disabled:opacity-50">
+                    <Printer size={18} /> Imprimir
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button onClick={handleGerarDocumento} disabled={loading || !categoria || !selectedContrato} className="w-full inline-flex items-center justify-center gap-2 bg-verde text-white px-5 py-3 rounded-xl text-sm font-semibold hover:bg-verde-medio transition disabled:opacity-50">
+                    <FileText size={18} /> Gerar DOCX
+                  </button>
+                  <button onClick={handlePreview} disabled={loading || !categoria || !selectedContrato} className="w-full inline-flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-gray-50 transition disabled:opacity-50">
+                    <Eye size={18} /> Visualizar
+                  </button>
+                </>
+              )}
               <button onClick={handleAnexar} disabled={anexando || !lastGenerated || !categoria || (categoria === 'laudo' ? !selectedLaudo : !selectedContrato)} className="w-full inline-flex items-center justify-center gap-2 bg-white border border-gray-200 text-gray-700 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-gray-50 transition disabled:opacity-50">
                 <FileText size={18} /> {anexando ? 'Anexando...' : 'Anexar ao Contrato'}
               </button>
